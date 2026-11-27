@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="大溪國中校園生活情境的 3D 回合制桌遊。">
+  <meta name="theme-color" content="#1c473c">
+  <title>大溪國中｜3D 生活常規大富翁</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/three.min.js"></script>
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="identity"><span>大溪國中・3D 校園桌遊</span><h1>生活常規大富翁</h1></div>
+    <nav aria-label="遊戲選項">
+      <button id="rules-open" type="button">玩法</button>
+      <button id="market-open" type="button" disabled>經營權交易</button>
+      <button id="setup-open" class="primary" type="button">開新棋局</button>
+    </nav>
+  </header>
+  <main class="game-layout">
+    <section class="world" aria-label="3D 校園地圖">
+      <div class="map-nav">
+        <button id="overview" type="button" aria-pressed="true">全校</button>
+        <button id="follow" type="button" aria-pressed="false">角色近景</button>
+      </div>
+      <div id="board"><p id="loading" role="status">校園模型載入中…</p></div>
+      <div class="board-footer">
+        <span id="location">沿 01–09 順序走格</span>
+        <span id="die" role="status">尚未擲骰</span>
+      </div>
+    </section>
+    <aside class="sidebar" aria-label="棋局資訊">
+      <section class="action-card">
+        <div id="turn"></div>
+        <div id="actions"></div>
+      </section>
+      <section class="status-card">
+        <h2>隊伍資產</h2>
+        <ul id="teams"></ul>
+      </section>
+      <details class="status-card">
+        <summary>近期紀錄</summary><ul id="history"></ul>
+      </details>
+    </aside>
+  </main>
+  <dialog id="setup" aria-labelledby="setup-title">
+    <form id="setup-form">
+      <h2 id="setup-title">召集校園隊員</h2>
+      <p>在同一台裝置輪流擲骰。</p>
+      <div id="cast" class="cast"></div>
+      <label>隊伍數 <select id="count"><option value="2">2 隊</option><option value="3">3 隊</option><option value="4">4 隊</option></select></label>
+      <label>每隊回合數 <select id="rounds"><option value="4">4 回合</option><option value="6" selected>6 回合</option><option value="8">8 回合</option></select></label>
+      <p id="replace-note" hidden>開始新局會取代這台裝置上目前的棋局。</p>
+      <div class="row"><button class="primary" type="submit">開始遊戲</button><button type="button" data-close>返回地圖</button></div>
+    </form>
+  </dialog>
+  <dialog id="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title">一局怎麼玩</h2>
+    <ol>
+      <li>每隊從正門出發，手上有 500 校園幣。每次擲一顆骰子，繞回正門領 60 幣。</li>
+      <li>停在無主地塊可購買經營權，停在其他隊地塊須支付使用費。現金不足時付至 0 幣，依然能繼續。</li>
+      <li>停在場地或建築時回答一題。答對得到常規章，選完會看到理由。</li>
+      <li>擲骰前可售回銀行或向其他隊伍開價。指定回合結束後，以現金、地塊原價及每枚常規章 50 分計算總分。</li>
+    </ol>
+    <p>棋格上的校園幣、經營權與使用費只在遊戲內使用。生活情境為班級討論設計，實際校規請依學校公告。</p>
+    <button type="button" data-close>返回地圖</button>
+  </dialog>
+  <dialog id="market" aria-labelledby="market-title">
+    <h2 id="market-title">經營權交易</h2>
+    <p>擲骰前可出售。銀行以原價七成回收，隊伍間交易由買方確認。</p>
+    <div id="market-items"></div>
+    <form id="offer" hidden>
+      <h3 id="offer-title"></h3>
+      <label>買方 <select id="buyer"></select></label>
+      <label>價格 <input id="price" type="number" min="1" max="99999" required></label>
+      <p id="offer-note" role="status"></p>
+      <div class="row"><button class="primary" type="submit" id="offer-submit">交給買方確認</button><button id="offer-cancel" type="button">取消開價</button></div>
+    </form>
+    <button type="button" data-close>返回地圖</button>
+  </dialog>
+  <dialog id="info" aria-labelledby="info-title">
+    <h2 id="info-title"></h2>
+    <p id="info-body"></p>
+    <button type="button" data-close>返回地圖</button>
+  </dialog>
+</body>
+</html>
